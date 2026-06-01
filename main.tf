@@ -35,6 +35,20 @@ resource "aws_subnet" "vpc_a_private" {
   }
 }
 
+# Route table for VPC A private subnet
+resource "aws_route_table" "vpc_a_private" {
+  vpc_id = aws_vpc.vpc_a.id
+
+  tags = {
+    Name = "vpc-a-private-rt"
+  }
+}
+
+resource "aws_route_table_association" "vpc_a_private" {
+  subnet_id      = aws_subnet.vpc_a_private.id
+  route_table_id = aws_route_table.vpc_a_private.id
+}
+
 # ─── VPC B ───────────────────────────────────────────────────────────────────
 
 resource "aws_vpc" "vpc_b" {
@@ -56,4 +70,18 @@ resource "aws_subnet" "vpc_b_private" {
   tags = {
     Name = "vpc-b-private"
   }
+}
+
+# Route table for VPC B private subnet
+resource "aws_route_table" "vpc_b_private" {
+  vpc_id = aws_vpc.vpc_b.id
+
+  tags = {
+    Name = "vpc-b-private-rt"
+  }
+}
+
+resource "aws_route_table_association" "vpc_b_private" {
+  subnet_id      = aws_subnet.vpc_b_private.id
+  route_table_id = aws_route_table.vpc_b_private.id
 }
